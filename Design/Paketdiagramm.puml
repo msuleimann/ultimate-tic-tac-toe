@@ -1,0 +1,26 @@
+@startuml
+package "Tic-Tac-Toe System" {
+
+package "Clients" {
+        [User Client]
+        [Admin Client]
+    }
+
+ package "Server" {
+        [Game Server]
+    }
+
+ package "Broker" {
+        [Message Broker]
+    }
+
+ package "Database" {
+        [Spiel-Datenbank]
+    }
+
+ [User Client] --> [Message Broker] : Kommuniziert über
+ [Admin Client] --> [Game Server] : Konfiguration und Überwachung
+ [Message Broker] --> [Game Server] : Nachrichtenvermittlung
+ [Game Server] --> [Spiel-Datenbank] : Speichert Daten
+}
+@enduml

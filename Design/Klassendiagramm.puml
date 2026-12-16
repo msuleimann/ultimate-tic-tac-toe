@@ -1,0 +1,69 @@
+@startuml
+
+' **Klassendiagramm (Class Diagram)**
+class User {
+ -id: int
+    -username: String
+    -password: String
+    -onlineStatus: boolean
+    +getStats(): Statistics
+    +getHistory(): List<Game>
+    +login(username: String, password: String): boolean
+}
+
+class Statistics {
+    +totalGames: int
+    +wins: int
+    +losses: int
+}
+
+class Game {
+     -id: int
+     -player1: User
+     -player2: User
+     -state: String
+    +start(): void
+    +end(): void
+    +validateMove(move: Move): boolean
+}
+
+class Move {
+    +id: int
+    +game: Game
+    +player: User
+    +position: int
+}
+
+class Admin {
+    +id: int
+    +username: String
+    +password: String
+    +configureServer(config: ServerConfig): void
+    +retrieveLogs(): List<String>
+    +getStatistics(): List<Statistics>
+    +viewAllPlayers(): List<User>
+    +viewPlayerHistory(user: User): List<Game>
+}
+
+class ServerConfig {
+    +maxPlayers: int
+    +loggingEnabled: boolean
+    +updateConfig(): void
+}
+class StatisticsService {
+    +generateStatistics(user: User): Statistics
+}
+
+User --> Statistics : "has"
+User --> "*" Game : "history"
+Game --> "2" User : "players"
+Game --> "*" Move : "contains"
+Move --> User : "made by"
+Admin --> ServerConfig : "configures"
+Admin --> User : "views"
+Admin --> Game : "views history"
+StatisticsService --> User
+/'
+Statistics --> "*" Game : "based on"
+'/
+@enduml

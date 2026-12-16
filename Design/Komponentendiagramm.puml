@@ -1,0 +1,34 @@
+@startuml
+package "Tic-Tac-Toe System" {
+    [User Client] --> (Message Broker) : Senden von Spielzügen
+    [Admin Client] --> (Game Server) : Verwaltung und Überwachung
+
+    (Message Broker) --> (Game Server) : Weiterleitung von Zügen
+    (Game Server) --> (Database) : Speichert Spielzustände
+
+    note right of [User Client]
+        - Startet Spiele
+        - Sendet Spielzüge
+    end note
+
+    note right of [Admin Client]
+        - Überwacht den Server
+        - Führt administrative Aufgaben aus
+    end note
+
+    note right of (Message Broker)
+        - Vermittelt Nachrichten
+        - Unterstützt asynchrone Kommunikation
+    end note
+
+    note right of (Game Server)
+        - Validiert Züge
+        - Aktualisiert den Spielstatus
+    end note
+
+    note right of (Database)
+        - Speichert Spielzustände
+        - Führt Statistiken
+    end note
+}
+@enduml

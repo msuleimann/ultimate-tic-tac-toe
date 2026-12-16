@@ -1,0 +1,23 @@
+@startuml
+node "User Device" as UserDevice {
+    component "User Client" as UserClient
+}
+
+node "Admin Workstation" as AdminWorkstation {
+    component "Admin Client" as AdminClient
+}
+
+node "Central Server" as CentralServer {
+    component "Game Server" as GameServer
+    database "PostgreSQL Database" as Database
+}
+
+node "Message Broker Server" as BrokerServer {
+    component "Message Broker" as MessageBroker
+}
+
+UserClient --> MessageBroker : REST/WebSocket\n(asynchrone Kommunikation)
+AdminClient --> GameServer : REST API\n(Administrative Aufgaben)
+MessageBroker --> GameServer : WebSocket\n(Nachrichtenaustausch)
+GameServer --> Database : PostgreSQL\n(Datenoperationen)
+@enduml

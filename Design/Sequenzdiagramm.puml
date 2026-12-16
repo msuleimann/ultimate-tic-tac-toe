@@ -1,0 +1,57 @@
+@startuml
+
+' **Sequenzdiagramm: Combined Use Cases with Login and Bot Option**
+
+User1 -> Server: Login (username, password)
+Server -> Database: Authenticate User
+Database --> Server: Authentication Result
+
+alt Login Successful
+    Server --> User1: Login Success
+else Login Failed
+    Server --> User1: Login Error
+    return
+end
+
+User1 -> Server: Start Game
+Server -> Database: Initialize Game Instance
+
+alt Invite Another Player
+    User1 -> Server: Invite User2
+    Server -> User2: Send Invitation
+    User2 --> Server: Accept Invitation
+    Server -> User1: Confirm Acceptance
+    Server -> Database: Update game record
+else Play Against Bot
+    Server -> Database: Assign Bot as Opponent
+    Server -> User1: Confirm Bot Selected
+end
+
+loop Game in Progress
+    User1 -> Server: Submit Move
+    Server -> Database: Validate Move
+
+    alt Move Valid
+        Server -> Database: Update Game State
+        alt Against Another Player
+            Server -> User2: Notify New Move
+        else Against Bot
+            Server -> User1: Notify Bot Move
+        end
+    else Move Invalid
+        Server --> User1: Notify Error
+    end
+end
+
+alt Game Ends
+    Server -> Database: Update Player Statistics
+    Server -> User1: Notify Game End (Win/Loss/Draw)
+    Server -> User2: Notify Game End (Win/Loss/Draw)
+end
+
+Admin -> Server: Request Statistics
+Server -> Database: Query Statistics
+Database --> Server: Return Statistics
+Server --> Admin: Deliver Statistics
+
+@enduml

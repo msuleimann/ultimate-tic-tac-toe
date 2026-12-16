@@ -1,0 +1,48 @@
+@startuml
+
+' **Aktivitätsdiagramm: Starting a Game and Playing Until the End**
+
+start
+:User logs in with username and password;
+if (Login successful?) then (true)
+    :Display user dashboard;
+else (false)
+    :Return login error;
+    stop
+endif
+
+:User selects 'Start Game';
+if (Invite another player?) then (true)
+    :Send invitation to another user;
+    :Wait for acceptance;
+else (false)
+    :User selects bot (optional);
+endif
+
+:Initialize game instance;
+:Update database with new game;
+
+repeat
+    :User selects a move;
+    :Send move to server via WebSocket;
+    :Server validates the move;
+    if (Move valid?) then (true)
+        :Update game state in the database;
+        :Notify all players (or bot) of the updated state;
+    else (false)
+        :Return error message to user;
+    endif
+
+    if (Game ends?) then (true)
+        if (Win/Loss?) then (true)
+            :Announce winner and loser to players;
+        else (false)
+            :Announce a draw;
+        endif
+        :Update player statistics in the database;
+        :Notify players about game conclusion;
+        stop
+    endif
+repeat while (Game not finished)
+
+@enduml
