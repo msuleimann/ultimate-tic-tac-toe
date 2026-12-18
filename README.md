@@ -1,5 +1,7 @@
 # Ultimate Tic-Tac-Toe – Distributed Game Server
 
+[![Tests](https://github.com/msuleimann/ultimate-tic-tac-toe/actions/workflows/tests.yml/badge.svg)](https://github.com/msuleimann/ultimate-tic-tac-toe/actions/workflows/tests.yml)
+
 A multiplayer Tic-Tac-Toe game server built with **Spring Boot**. Two players on separate instances play against each other in real time; game state is synchronised over **WebSockets** and stored in **PostgreSQL**, with **Redis** used for fast shared state.
 
 Team project for the course *Verteilte Systeme* (Distributed Systems), winter semester 2024/25, at **htw saar**.
@@ -12,7 +14,7 @@ Team project for the course *Verteilte Systeme* (Distributed Systems), winter se
 - Move validation, turn handling and win/draw detection
 - Player statistics (wins, losses, draws)
 - Interactive console client (JLine)
-- Unit tests for all services (JUnit)
+- 69 unit tests for the services (JUnit, Mockito), run on every push with GitHub Actions
 
 ## Tech stack
 
